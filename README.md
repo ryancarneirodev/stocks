@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/Python-3.8%2B-blue" alt="Python Version">
     <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License"><br>
     <a href="https://share.streamlit.io/user/pedroryandatadev"><img alt="Profile-Streamlit" src="https://img.shields.io/badge/Pedro%20Ryan-red?logo=Streamlit&label=Streamlit"/></a>
-    <a href="https://www.figma.com/@pedroryandata"><img alt="Profile-Figma" src="https://img.shields.io/badge/Pedro%20Ryan-%23AA5EE8?logo=figma&logoColor=white&label=Figma"/></a>
+    <a href="https://www.figma.com/@pedroryandev"><img alt="Profile-Figma" src="https://img.shields.io/badge/Pedro%20Ryan-%23AA5EE8?logo=figma&logoColor=white&label=Figma"/></a>
 </p>
 
 O objetivo deste projeto é consultar dados de empresas do mercado de ações, visualizar seu desempenho e calcular valores de investimento de acordo com as especificações definidas.
