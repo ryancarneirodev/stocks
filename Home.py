@@ -1,90 +1,122 @@
-from app.moedas_api import obter_moedas, converter_moeda
-from app.acoes_api import get_stock_data
+from app.currency_api import get_currency, converted_currency
+from app.stocks_api import get_stock_data
 import streamlit as st
+import json
 
-st.set_page_config(page_title='Ações', page_icon='img//icon-grafico.ico', layout='wide')
+st.set_page_config(page_title='Stocks', page_icon='img//icon-graf.ico', layout='wide')
 
-# Sidebar da Página
+# Function to load cached JSON (so as not to read the file on every click)
+@st.cache_data
+def load_translation():
+    with open("utils/translation.json", "r", encoding="utf-8") as f:
+        return json.load(f)
+    
+translation = load_translation()
+
+# Initialize the default language in session state if not already set
+if 'current_lang' not in st.session_state:
+    st.session_state.current_lang = 'English'
+
+def change_lang(new_lang):
+    st.session_state.current_lang = new_lang
+
+t = translation[st.session_state.current_lang]
+
+# Page Sidebar (Currency)
 with st.container():
-    st.sidebar.image('img//logo-consulta-acoes.png')
+    st.sidebar.image('img//logo.png')
 
-    st.sidebar.title('Conversor de Moedas')
+    st.sidebar.title(t['conv_title'])
 
-    # Obter todas as moedas disponíveis
-    moedas_disponiveis = obter_moedas()
+    # Get all available coins
+    available_currencies = get_currency()
 
-    # Selectbox dos tipos de moedas e valor a ser convertido
-    moeda_origem = st.sidebar.selectbox('Moeda de origem:', moedas_disponiveis, index=moedas_disponiveis.index('USD'))
-    moeda_destino = st.sidebar.selectbox('Moeda de destino:', moedas_disponiveis, index=moedas_disponiveis.index('BRL'))
-    valor = st.sidebar.number_input('Valor a converter:', min_value=1.00, step=1.00)
+    # Selectbox for currency types and the value to be converted
+    source_currency = st.sidebar.selectbox(t['source_currency'], available_currencies, index=available_currencies.index('USD'))
+    target_currency = st.sidebar.selectbox(t['target_currency'], available_currencies, index=available_currencies.index('BRL'))
+    value = st.sidebar.number_input(t['value_conv'], min_value=1.00, step=1.00)
 
-    # Checkbox para exibir a taxa de câmbio
-    mostrar_taxa = st.sidebar.checkbox('Mostrar taxa de câmbio')
+    # Checkbox to display the exchange rate.
+    show_rate = st.sidebar.checkbox(t['show_rate'])
 
-    # Botão de conversão de moeda
-    if st.sidebar.button('Converter'):
-        valor_convertido, taxa = converter_moeda(valor, moeda_origem, moeda_destino)
+    # Currency conversion button
+    if st.sidebar.button(t['btn_conv']):
+        converted_value, rate = converted_currency(value, source_currency, target_currency)
 
-        if valor_convertido is not None:
-            st.sidebar.success(f"{valor:.2f} {moeda_origem} equivale a {valor_convertido:.2f} {moeda_destino}")
+        if converted_value is not None:
+            st.sidebar.success(f"{value:.2f} {source_currency} {t['equals']} {converted_value:.2f} {target_currency}")
 
-            if mostrar_taxa:
-                st.sidebar.info(f'Taxa de câmbio: 1 {moeda_origem} = {taxa:.2f} {moeda_destino}')
+            if show_rate:
+                st.sidebar.info(f"{t['rate_info']} 1 {source_currency} = {rate:.2f} {target_currency}")
         else:
-            st.sidebar.error('Erro: Moeda não encontrada ou serviço indisponível!')
+            st.sidebar.error(t['erro_currency'])
 
-# Interface principal (ações)
+# Main interface (Stocks)
 with st.container():
-    st.title('Consulta de Ações')
+    col1, col2 = st.columns([6, 2])
+    with col1:
+        st.title(t['stock_title'])
+    with col2:
+        with st.popover('🌐 ' + t['lang']):
+            for lang in translation.keys():
+                # Checks if the language of the current button in the loop is the same as the one saved in the session_state to apply the corresponding visual style.
+                type_btn = "primary" if lang == st.session_state.current_lang else "secondary"
+                st.button(
+                    lang, 
+                    on_click=change_lang, 
+                    args=(lang,), 
+                    use_container_width=True,
+                    type=type_btn  # Apply the visual style dynamically
+                )
 
-    st.write('Este aplicativo permite consultar o histórico de preços de ações e calcular o retorno de investimentos.')
-    st.write('Os valores de cotação e gráficos retornam na moeda original em que a ação está cadastrada, caso consulte a AAPL(ação da Apple) os valores retornam em dólar USD, se consultar a PETR4.SA(ação da Petrobras) os valores retornam em real brasileiro.')
+    st.write(t['desc_1'])
+    st.write(t['desc_2'])
 
     col1, col2, col3 = st.columns([2, 1, 1])  
-    # Primeira linha de inputs seleção de ação, data de início e data de fim
+    # First line of inputs: ticker, start date, and end date.
     with col1:
-        ticker = st.text_input('Digite o código da ação (ex: AAPL, MSFT, TSLA):', 'AAPL')
+        ticker = st.text_input(t['ticker_label'], 'AAPL')
     with col2:
-        start_date = st.date_input('Escolha a data de início:')
+        start_date = st.date_input(t['date_start'])
     with col3:
-        end_date = st.date_input('Escolha a data de fim:')
+        end_date = st.date_input(t['date_end'])
 
     with col1:
-        valor_inicial = st.number_input('Digite o investimento inicial:', min_value=1.00, step=1.00)
+        valor_inicial = st.number_input(t['invest_label'], min_value=1.00, step=1.00)
 
-    # Verificando se os dados necessários foram preenchidos
+    # Checking if the necessary data has been filled in.
     if ticker and start_date and end_date:
-        data, highest_valor, lowest_valor = get_stock_data(ticker, start_date, end_date)
+        data, highest_value, lowest_value = get_stock_data(ticker, start_date, end_date, t)
 
         if data is not None and not data.empty:
-            # Obter o preço inicial (primeiro fechamento) e final (último fechamento)
-            valor_investido_inicial = data['Close'].iloc[0]  # Preço no início
-            valor_investido_final = data['Close'].iloc[-1]  # Preço no final
+            # Get the initial and final prices (first and last closing prices)
+            initial_invested_amout = data['Close'].iloc[0]  # Price at the beginning
+            final_invested_amount = data['Close'].iloc[-1]  # Price at the end
 
-            # Calculando o retorno em porcentagem
-            retorno_investimento = (valor_investido_final - valor_investido_inicial) / valor_investido_inicial * 100
+            # Calculating the return in percentage
+            return_investment = (final_invested_amount - initial_invested_amout) / initial_invested_amout * 100
 
-            # Cálculo do valor final do investimento
-            valor_final = valor_inicial * (1 + retorno_investimento / 100)
+            # Calculation of the final value of the investment
+            final_value = valor_inicial * (1 + return_investment / 100)
 
-            # Exibição do retono do investimento e valor final ao lado o input de digitação do valor
+            # Displaying the return of the investment and final value next to the input for entering the value
             with col2:
-                st.metric(label='Retorno do investimento: ', value=f"{retorno_investimento:.2f}%")
+                st.metric(label=t['invest_return'], value=f"{return_investment:.2f}%")
             with col3:
-                st.metric(label='Valor final do investimento: ', value=f"{valor_final:.2f}")
+                st.metric(label=t['invest_final'], value=f"{final_value:.2f}")
 
-            # Linha da maior e menor cotação do periodo consultada
+            # Line for the highest and lowest price of the period
             with col1:
-                st.metric(label='Menor cotação do período', value=f"{lowest_valor:.2f}")
+                st.metric(label=t['lowest_price'], value=f"{lowest_value:.2f}")
             with col3:
-                st.metric(label='Maior cotação do período', value=f"{highest_valor:.2f}")
+                st.metric(label=t['highest_price'], value=f"{highest_value:.2f}")
 
-            # Gráficos de linha
-            st.write('Gráfico de fechamento')
+            # Line charts
+            st.write(t['graf_closing'])
             st.line_chart(data['Close'])
-
-            st.write('Gráfico de comparação de picos')
+            
+            st.write(t['graf_peak'])
             st.line_chart(data[['Close', 'High', 'Low']])
 
         else:
-            st.warning('Nenhum dado encontrado para o período selecionado. Verifique o código da ação e as datas.')
+            st.warning(t['erro_data'])
