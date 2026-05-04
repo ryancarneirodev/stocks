@@ -29,9 +29,20 @@ It includes sections for value comparison, progress and comparison charts, as we
 
 Two data sources were used: the `AlphaVantage` API to obtain stock data, and the `ExchangeRate-API` for currency data.
 
+This project consumes data from third-party APIs. 
+The code is MIT licensed, but the data displayed is 
+subject to the terms of each provider:
+
+- Market data: AlphaVantage Terms of Service
+- Exchange rates: Exchangerate-API Terms of Service
+
+You must obtain your own API keys and comply with 
+each provider's terms independently.
+
 - [AlphaVantage](https://www.alphavantage.co/documentation/) API Documentation
 
 - [Exchangerate-API](https://www.exchangerate-api.com/docs/overview) Documentation
+
 
 # Features
 
@@ -74,5 +85,5 @@ If you want to learn more or better understand how the project works—including
 ```
 Development and Design in 2025 by pedroryandatadev (Pedro Ryan)
 
-This project is licensed under the Apache 2.0 License. See the LICENSE file for more information.
+This project is licensed under the MIT License. See the LICENSE file for more information.
 ```
