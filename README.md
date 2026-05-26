@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-    <img src="https://pedroryandatadev.github.io/portfolio/badge/tech/streamlit-enabled.svg" alt="Streamlit Enabled">
-    <img src="https://pedroryandatadev.github.io/portfolio/badge/tech/api-request.svg" alt="API Request">   
-    <img src="https://pedroryandatadev.github.io/portfolio/badge/tech/python-38.svg" alt="Python Version">
-    <img src="https://pedroryandatadev.github.io/portfolio/badge/tech/license-apache2.svg" alt="License Apache 2.0"><br>
-    <a href="https://share.streamlit.io/user/pedroryandatadev"><img src="https://pedroryandatadev.github.io/portfolio/badge/profile/streamlit-profile.svg" alt="Profile Streamlit"/></a>
-    <a href="https://www.figma.com/@pedroryandev"><img src="https://pedroryandatadev.github.io/portfolio/badge/profile/figma-profile.svg" alt="Profile Figma" /></a>
-    <a href="https://github.com/pedroryandatadev"><img src="https://pedroryandatadev.github.io/portfolio/badge/profile/github-profile.svg" alt="Profile Github"/></a> 
+    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/streamlit-enabled.svg" alt="Streamlit Enabled">
+    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/api-request.svg" alt="API Request">   
+    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/python-38.svg" alt="Python Version">
+    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/license-apache2.svg" alt="License Apache 2.0"><br>
+    <a href="https://share.streamlit.io/user/RyanCarneiroDev"><img src="https://RyanCarneiroDev.github.io/portfolio/badge/profile/streamlit-profile.svg" alt="Profile Streamlit"/></a>
+    <a href="https://www.figma.com/@pedroryandev"><img src="https://RyanCarneiroDev.github.io/portfolio/badge/profile/figma-profile.svg" alt="Profile Figma" /></a>
+    <a href="https://github.com/RyanCarneiroDev"><img src="https://RyanCarneiroDev.github.io/portfolio/badge/profile/github-profile.svg" alt="Profile Github"/></a> 
 </p>
 
 The objective of this project is to retrieve data from companies in the stock market, visualize their performance, and calculate investment values according to defined specifications.
@@ -83,7 +83,7 @@ If you want to learn more or better understand how the project works—including
 ## License
 
 ```
-Development and Design in 2025 by pedroryandatadev (Pedro Ryan)
+Development and Design in 2025 by RyanCarneiroDev
 
 This project is licensed under the MIT License. See the LICENSE file for more information.
 ```
