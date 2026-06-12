@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/streamlit-enabled.svg" alt="Streamlit Enabled">
-    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/api-request.svg" alt="API Request">   
-    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/python-38.svg" alt="Python Version">
-    <img src="https://RyanCarneiroDev.github.io/portfolio/badge/tech/license-apache2.svg" alt="License Apache 2.0"><br>
-    <a href="https://share.streamlit.io/user/RyanCarneiroDev"><img src="https://RyanCarneiroDev.github.io/portfolio/badge/profile/streamlit-profile.svg" alt="Profile Streamlit"/></a>
-    <a href="https://www.figma.com/@pedroryandev"><img src="https://RyanCarneiroDev.github.io/portfolio/badge/profile/figma-profile.svg" alt="Profile Figma" /></a>
-    <a href="https://github.com/RyanCarneiroDev"><img src="https://RyanCarneiroDev.github.io/portfolio/badge/profile/github-profile.svg" alt="Profile Github"/></a> 
+    <img src="https://ryancarneirodev.github.io/portfolio/badge/tech/streamlit-enabled.svg" alt="Streamlit Enabled">
+    <img src="https://ryancarneirodev.github.io/portfolio/badge/tech/api-request.svg" alt="API Request">   
+    <img src="https://ryancarneirodev.github.io/portfolio/badge/tech/python-38.svg" alt="Python Version">
+    <img src="https://ryancarneirodev.github.io/portfolio/badge/tech/license-mit.svg" alt="License MIT"><br>
+    <a href="https://share.streamlit.io/user/ryancarneirodev"><img src="https://ryancarneirodev.github.io/portfolio/badge/profile/streamlit-profile.svg" alt="Profile Streamlit"/></a>
+    <a href="https://www.figma.com/@ryancarneirodev"><img src="https://ryancarneirodev.github.io/portfolio/badge/profile/figma-profile.svg" alt="Profile Figma" /></a>
+    <a href="https://github.com/ryancarneirodev"><img src="https://ryancarneirodev.github.io/portfolio/badge/profile/github-profile.svg" alt="Profile Github"/></a> 
 </p>
 
 The objective of this project is to retrieve data from companies in the stock market, visualize their performance, and calculate investment values according to defined specifications.
@@ -28,13 +28,6 @@ It includes sections for value comparison, progress and comparison charts, as we
 # API & Data
 
 Two data sources were used: the `AlphaVantage` API to obtain stock data, and the `ExchangeRate-API` for currency data.
-
-This project consumes data from third-party APIs. 
-The code is MIT licensed, but the data displayed is 
-subject to the terms of each provider:
-
-- Market data: AlphaVantage Terms of Service
-- Exchange rates: Exchangerate-API Terms of Service
 
 You must obtain your own API keys and comply with 
 each provider's terms independently.
@@ -56,7 +49,7 @@ each provider's terms independently.
 - Performance chart over time
 - High and low comparison chart over time
 <p align="center">
-  <img src="img/previews/preview-fuction.png" alt="Funções" >
+  <img src="img/previews/preview-fuction.png" alt="Features" >
 </p>
 
 # Requirements
@@ -83,7 +76,7 @@ If you want to learn more or better understand how the project works—including
 ## License
 
 ```
-Development and Design in 2025 by RyanCarneiroDev
+Development and Design in 2025 by ryancarneirodev
 
 This project is licensed under the MIT License. See the LICENSE file for more information.
 ```
